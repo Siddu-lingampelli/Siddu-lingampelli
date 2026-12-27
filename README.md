@@ -1,91 +1,28 @@
-# Hi, I'm Siddhartha 👋
+<div align="center">
 
-I'm a Computer Science student from Hyderabad, India.
+<img src="header.svg" alt="Siddhartha Lingampelli — AI Engineer" width="100%" />
 
-I like building developer tools, CLI utilities, and AI infrastructure that solve everyday problems.
+</div>
 
-Right now I'm focused on open source and shipping projects consistently.
+### Selected work
 
----
+| Project | What it is | Stack |
+| --- | --- | --- |
+| **[Klyro](https://github.com/Siddu-lingampelli/Klyro)** | Autonomous AI coding agent in the terminal — plans tasks, edits files, runs tests, attempts fixes | TypeScript · Node.js · MCP |
+| **[TORQ CRM](https://github.com/Siddu-lingampelli/agent-crm)** | Self-hosted CRM that AI agents operate through an MCP server, with OAuth 2.1 | Go · React · SQLite · Docker |
+| **[mem](https://github.com/Siddu-lingampelli/mem)** | Terminal-history search across PowerShell, Bash, Zsh and Fish, with secret masking | TypeScript · npm |
+| **[SilentSOS](https://github.com/Siddu-lingampelli/sos)** | AI-assisted emergency detection for hostels and campuses using computer vision | Python · FastAPI · OpenCV · YOLO11 |
 
-## Current Projects
+### Stack
 
-### mem
+`Python` `Go` `TypeScript` `React` `FastAPI` `Docker` `MCP` `RAG` `LangChain` `n8n`
 
-A CLI for searching terminal history without digging through hundreds of previous commands.
+### Proof
 
-Instead of trying to remember the exact command, you can search using a few words.
+- 2nd of 120+ teams at the GCET inter-collegiate hackathon
+- Top 2% in HackerRank Orchestrate, December 2026
+- B.Tech Computer Science, Geethanjali College of Engineering and Technology, Hyderabad — graduating March 2027
 
-```bash
-mem "docker compose"
-mem "git rebase"
-mem "npm run build"
-```
+### Find me
 
-Repository:
-https://github.com/Siddu-lingampelli/mem
-
----
-
-### Local AI Gateway (Work in Progress)
-
-An OpenAI-compatible gateway that lets applications switch between multiple AI providers through a single API.
-
-Current focus:
-
-- Provider routing
-- Failover
-- Local-first architecture
-- Developer experience
-
----
-
-## Things I enjoy building
-
-- Developer tools
-- CLI applications
-- AI infrastructure
-- Automation
-- Open-source software
-
----
-
-## Tech I use
-
-**Languages**
-
-TypeScript • JavaScript • Python • SQL
-
-**Frontend**
-
-React • Next.js • Tailwind CSS
-
-**Backend**
-
-Node.js • Express • Fastify
-
-**Database**
-
-SQLite • PostgreSQL • MongoDB
-
-**Cloud & DevOps**
-
-Docker • GitHub Actions • AWS • Oracle Cloud • Azure • Nginx
-
----
-
-## Current Goal
-
-Ship useful open-source software that developers actually use.
-
-I'm aiming to release more small, focused tools instead of large unfinished projects.
-
----
-
-## Find me
-
-LinkedIn
-https://www.linkedin.com/in/siddu-lingampelli
-
-Email
-siddulingampelli460@gmail.com
+[Portfolio](https://siddu-13.vercel.app) · [LinkedIn](https://www.linkedin.com/in/siddu-lingampelli) · siddulingampelli460@gmail.com
