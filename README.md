@@ -1,28 +1,49 @@
-<div align="center">
+<img src="./profile/header.svg" alt="Hello, world! I'm Siddhartha Lingampelli." width="100%">
 
-<img src="header.svg" alt="Siddhartha Lingampelli — AI Engineer" width="100%" />
+**AI Engineer | Software Developer** · Hyderabad, India
 
-</div>
+I build AI agents, developer tools and software that automates everyday tasks.
 
-### Selected work
+[Portfolio](https://siddu-13.vercel.app/) · [LinkedIn](https://www.linkedin.com/in/siddu-lingampelli/) · [Email](mailto:siddulingampelli460@gmail.com)
 
-| Project | What it is | Stack |
-| --- | --- | --- |
-| **[Klyro](https://github.com/Siddu-lingampelli/Klyro)** | Autonomous AI coding agent in the terminal — plans tasks, edits files, runs tests, attempts fixes | TypeScript · Node.js · MCP |
-| **[TORQ CRM](https://github.com/Siddu-lingampelli/agent-crm)** | Self-hosted CRM that AI agents operate through an MCP server, with OAuth 2.1 | Go · React · SQLite · Docker |
-| **[mem](https://github.com/Siddu-lingampelli/mem)** | Terminal-history search across PowerShell, Bash, Zsh and Fish, with secret masking | TypeScript · npm |
-| **[SilentSOS](https://github.com/Siddu-lingampelli/sos)** | AI-assisted emergency detection for hostels and campuses using computer vision | Python · FastAPI · OpenCV · YOLO11 |
+<img src="./profile/stats.svg" alt="Public repositories, contributions in the past year, stars and followers" width="100%">
+<img src="./profile/activity.svg" alt="My 3D contribution calendar and the primary languages of my public repositories" width="100%">
 
-### Stack
+## Featured projects
 
-`Python` `Go` `TypeScript` `React` `FastAPI` `Docker` `MCP` `RAG` `LangChain` `n8n`
+<table>
+<tr>
+<td width="50%" valign="top">
+<strong><a href="https://github.com/Siddu-lingampelli/Klyro">Klyro ↗</a></strong><br>
+A terminal agent that edits code, runs tests and tries to fix failures.<br>
+<sub>TypeScript · Node.js · MCP</sub>
+</td>
+<td width="50%" valign="top">
+<strong><a href="https://github.com/Siddu-lingampelli/mem">mem ↗</a></strong> · <a href="https://mem-terminal.vercel.app/">Demo</a><br>
+Search past commands across four shells with automatic secret masking.<br>
+<sub>TypeScript · Commander.js</sub>
+</td>
+</tr>
+<tr>
+<td valign="top">
+<strong><a href="https://github.com/Siddu-lingampelli/agent-crm">TORQ CRM ↗</a></strong> · <a href="https://torq-agentcrm.vercel.app/">Demo</a><br>
+A self-hosted CRM that lets AI agents manage contacts and deals through MCP.<br>
+<sub>Go · React · SQLite · OAuth 2.1</sub>
+</td>
+<td valign="top">
+<strong><a href="https://github.com/Siddu-lingampelli/sos">SilentSOS ↗</a></strong><br>
+A campus safety prototype that flags possible falls and prolonged inactivity.<br>
+<sub>Python · FastAPI · OpenCV · YOLO11</sub>
+</td>
+</tr>
+</table>
 
-### Proof
+## Tools I use
 
-- 2nd of 120+ teams at the GCET inter-collegiate hackathon
+`Python` `TypeScript` `Go` `React` `Node.js` `FastAPI` `Docker` `MCP` `RAG` `LangChain` `n8n`
+
+## Highlights
+
+- 2nd place among 120+ teams at the GCET inter-collegiate hackathon
 - Top 2% in HackerRank Orchestrate, December 2026
-- B.Tech Computer Science, Geethanjali College of Engineering and Technology, Hyderabad — graduating March 2027
-
-### Find me
-
-[Portfolio](https://siddu-13.vercel.app) · [LinkedIn](https://www.linkedin.com/in/siddu-lingampelli) · siddulingampelli460@gmail.com
+- B.Tech in Computer Science, Geethanjali College of Engineering and Technology · Class of 2027
