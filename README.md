@@ -42,8 +42,3 @@ A campus safety prototype that flags possible falls and prolonged inactivity.<br
 
 `Python` `TypeScript` `Go` `React` `Node.js` `FastAPI` `Docker` `MCP` `RAG` `LangChain` `n8n`
 
-## Highlights
-
-- 2nd place among 120+ teams at the GCET inter-collegiate hackathon
-- Top 2% in HackerRank Orchestrate, December 2026
-- B.Tech in Computer Science, Geethanjali College of Engineering and Technology · Class of 2027
