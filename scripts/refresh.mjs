@@ -52,9 +52,9 @@ days.forEach(([day,n],i)=>{
  if(i)assert.equal(Date.parse(day)-Date.parse(days[i-1][0]),86400000)
 })
 const sum=days.reduce((n,d)=>n+d[1],0)
-const mint='#6cf7b8',white='#f3f6fa',muted='#b6bfce',line='#33404c'
+const mint='#85ffdf',white='#f3f6fa',muted='#bfbcd7',line='#302d4c'
 const svg=(w,h,content)=>`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${w} ${h}" width="${w}" height="${h}" font-family="Arial,Helvetica,sans-serif">${content}</svg>`
-const box=(x,y,w,h)=>`<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="15" fill="#0b1017" stroke="${line}" stroke-width="1.5"/>`
+const box=(x,y,w,h)=>`<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="15" fill="#101127" stroke="${line}" stroke-width="1.5"/>`
 const escape=s=>String(s).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;')
 const text=(x,y,s,size=19,color=muted,weight=400,anchor='start')=>`<text x="${x}" y="${y}" fill="${color}" font-size="${size}" font-weight="${weight}" text-anchor="${anchor}">${escape(s)}</text>`
 const icons=[
@@ -64,36 +64,68 @@ const icons=[
 'M2 21v-2a6 5 0 0 1 6-5h2a6 5 0 0 1 6 5v2M9 11a4 4 0 1 0-.01 0M16 4a4 4 0 0 1 0 7m2 3a5 5 0 0 1 4 5v2'
 ]
 const counts=[p.repos,sum,p.stars,p.followers],labels=['Repositories','Contributions','Stars','Followers']
-const stats=svg(1200,110,box(1,1,1198,108)+labels.map((name,i)=>{
- const x=38+i*300
- return (i?`<path d="M${i*300} 25v60" stroke="${line}" stroke-width="2"/>`:'')+`<path transform="translate(${x} 36) scale(1.55)" fill="none" stroke="${mint}" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" d="${icons[i]}"/>`+text(x+62,52,counts[i].toLocaleString('en-US'),35,white,700)+text(x+62,81,name,22)
+const colors=[mint,'#ffba8e','#ffe49a','#caabff']
+const stats=svg(1200,100,box(1,1,1198,98)+labels.map((label,i)=>{
+ const x=i*300+46
+ return (i?`<path d="M${300*i} 22v56" stroke="${line}" stroke-width="2"/>`:'')+
+ `<path transform="translate(${x} 31) scale(1.5)" stroke="${colors[i]}" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round" d="${icons[i]}"/>`+
+ text(x+56,48,counts[i].toLocaleString('en-US'),34,white,700)+text(x+56,76,label,21)
 }).join(''))
-const offset=new Date(days[0][0]).getUTCDay()
-const end=new Date(days.at(-1)[0]).toLocaleDateString('en-GB',{timeZone:'UTC',day:'numeric',month:'short',year:'numeric'})
-const max=Math.max(1,...days.map(d=>d[1]))
-const columns=[]
-for(let i=0;i<days.length;i++){
- const [date,n]=days[i], week=Math.floor((i+offset)/7),row=(i+offset)%7
- const x=78+week*12.75-row*7.7,y=117+row*12+week*.52
- const h=n?Math.round(9+69*Math.log1p(n)/Math.log1p(max)):2
- const col=n?['#49d49a','#66eba8','#78ffb5','#b0ffcb'][Math.min(3,Math.floor(Math.log2(n))) ]:'#26363c'
- const shape='M0 0l11.4 .46-6.8 10.6-11.4-.46Z'
- columns.push({row,week,svg:`<g transform="translate(${x.toFixed(2)} ${y.toFixed(2)})" data-date="${date}" data-count="${n}"><title>${date} · ${n}</title><path d="M-6.8 10.6l11.4 .46v-${h}l-11.4-.46Z" fill="${n?'#149b68':'#162328'}"/><path d="M4.6 11.06l6.8-10.6v-${h}l-6.8 10.6Z" fill="${n?'#096646':'#101c23'}"/><path d="${shape}" transform="translate(0 -${h})" fill="${col}"/></g>`})
+const weeks=[]
+for (const [day,n] of days){
+ if(!weeks.length||new Date(day).getUTCDay()===0)weeks.push({start:day,count:0})
+ const w=weeks.at(-1)
+ w.count+=n
+ w.end=day
 }
-columns.sort((a,b)=>a.row-b.row||a.week-b.week)
-let chart=box(1,1,783,275)+text(26,41,'Contributions',26,white,700)+text(756,39,'365 days to '+end,17,muted,400,'end')+columns.map(c=>c.svg).join('')
-chart+=text(27,252,sum+' contributions',17)+text(755,252,days.filter(d=>d[1]>0).length+' active days',17,muted,400,'end')
-const palette=['#6af3b3','#ac99ff','#ffe784','#70ccff']
-const langs=p.languages.length<=4?p.languages:[...p.languages.slice(0,3),['Other',p.languages.slice(3).reduce((a,l)=>a+l[1],0)]]
-const total=langs.reduce((a,l)=>a+l[1],0)
-chart+=box(802,1,397,275)+'<defs><clipPath id="bar"><rect x="827" y="29" width="347" height="17" rx="8"/></clipPath></defs>'
-let x=827
-langs.forEach(([lang,n],i)=>{
- const width=n/total*347,y=88+i*41
- chart+=`<rect x="${x}" y="29" width="${width+.2}" height="17" clip-path="url(#bar)" fill="${palette[i]}"/><rect x="827" y="${y-15}" width="16" height="16" rx="4" fill="${palette[i]}"/>`+text(856,y,lang.slice(0,19),20,white)+text(1174,y,(100*n/total).toFixed(1)+'%',20,white,400,'end')
- x+=width
+assert.equal(weeks.reduce((a,w)=>a+w.count,0),sum)
+const date=d=>new Date(d).toLocaleDateString('en-GB',{timeZone:'UTC',day:'numeric',month:'short',year:'numeric'})
+const max=Math.max(...weeks.map(w=>w.count),1)
+const rect=(x,y,w,h,fill)=>`<rect x="${x}" y="${y}" width="${w}" height="${h}" fill="${fill}"/>`
+const seq=(n,f)=>Array.from({length:n},(_,i)=>f(i)).join('')
+const seed=(i,k)=>Math.abs(Math.sin(i*127+k*41)*7731)%1
+let scene=`<defs><linearGradient id="sky" x2="0" y2="1"><stop stop-color="#0b0e23"/><stop offset=".5" stop-color="#211947"/><stop offset=".82" stop-color="#713663"/><stop offset="1" stop-color="#ed7765"/></linearGradient><linearGradient id="wall" x2="0" y2="1"><stop stop-color="#4c3167"/><stop offset="1" stop-color="#171431"/></linearGradient></defs>
+<rect x="1" y="1" width="1198" height="310" rx="16" fill="#0f1025"/>
+<path d="M1 17Q1 1 17 1H1183Q1199 1 1199 17V234H1Z" fill="url(#sky)"/>
+<style>@keyframes glint{50%{opacity:.24}}@media (prefers-reduced-motion:no-preference){.signal{animation:glint 3s infinite}}</style>`
+scene+=seq(91,i=>rect(18+Math.floor(seed(i,2)*1165),64+Math.floor(seed(i,9)*119),2,2,'#d5b4ee'))
+scene+='<path d="M212 94a22 22 0 1 1-30 27 20 20 0 0 0 30-27" fill="#ffe1ab"/>'
+scene+=text(26,40,'Contribution skyline',28,white,700)+text(1170,38,'Weekly activity  ·  '+date(days[0][0])+' – '+date(days.at(-1)[0]),19,muted,400,'end')
+scene+=seq(87,i=>{
+ const h=Math.round(8+seed(i,4)*36)
+ return rect(i*13.7+1,234-h,14,h,'#342449')+rect(i*13.7+5,234-h-5,5,5,'#342449')
 })
-chart+=text(827,252,'Primary language · '+total+' repositories',17)
+const step=1166/weeks.length
+let lastMonth=-60
+weeks.forEach(({count,start,end},i)=>{
+ const x=Math.round(18+i*step),y=219-Math.round(count/max*144),h=234-y
+ const label=date(start)+' – '+date(end)+' · '+count+(count===1?' contribution':' contributions')
+ scene+='<g data-week="'+i+'" data-label="'+label+'"><title>'+label+'</title>'
+ scene+=rect(x,y,step-2,h,count?'url(#wall)':'#18142d')
+ if(count){
+   scene+=rect(x,y,step-2,3,'#ffbb81')+rect(x,y+3,2,h-3,'#a45374')
+   for(let k=0;k<Math.floor((h-4)/7);k++)for(let c=0;c<3;c++){
+    const r=seed(i*3+c,k)
+    scene+=rect(x+4+c*5,y+6+k*7,3,4,r<.35?'#37274c':r<.56?'#e597ba':r<.88?'#ffc885':'#8bf9eb')
+   }
+   if(count>max*.56)scene+=rect(x+9,y-10,2,10,'#302449')+'<g class="signal">'+rect(x+8,y-12,4,4,'#ff887b')+'</g>'
+ }
+ scene+='</g>'
+ if(Number(start.slice(-2))<8 && x-lastMonth>57 && x<1154){
+   scene+=text(x,263,new Date(start).toLocaleDateString('en-US',{month:'short',timeZone:'UTC'}),18)
+   lastMonth=x
+ }
+})
+scene+=text(25,295,days.filter(d=>d[1]).length+' active days',18,'#ffca9d')+text(1170,295,'Peak week  ·  '+max+' contributions',18,'#ffca9d',400,'end')
+const langs=p.languages.length<=4?p.languages:[...p.languages.slice(0,3),['Other',p.languages.slice(3).reduce((a,l)=>a+l[1],0)]]
+const total=langs.reduce((s,l)=>s+l[1],0)
+scene+=box(1,325,1198,111)+text(25,370,'Languages',24,white,700)+text(25,400,total+' repositories',18)
+let pos=262
+for (let i=0;i<langs.length;i++){
+ const [name,n]=langs[i],w=906*n/total,x=263+i*226
+ scene+=rect(pos,353,w-2,13,colors[i])+rect(x,391,11,11,colors[i])+text(x+19,403,name.slice(0,12)+'  '+(100*n/total).toFixed(1)+'%',18,white,400)
+ pos+=w
+}
 await writeFile('profile/stats.svg',stats)
-await writeFile('profile/activity.svg',svg(1200,277,chart))
-console.log('Rendered through '+end+' · '+sum+' contributions')
+await writeFile('profile/activity.svg',svg(1200,437,scene))
+console.log('Rendered',sum,'contributions across',weeks.length,'weeks through',days.at(-1)[0])
