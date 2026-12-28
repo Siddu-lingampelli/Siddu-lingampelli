@@ -1,55 +1,44 @@
-<img src="profile/paper-masthead.svg" alt="Siddhartha Lingampelli — AI Engineer and Software Developer, Hyderabad, India" width="100%">
+<img src="profile/live-header.svg" alt="Hello, world! I'm Siddhartha Lingampelli." width="100%">
 
-I build developer tools, from a local search for the shell command you half remember to a coding agent that can undo its own edits.
+**AI Engineer | Software Developer** · Hyderabad, India
 
-<a href="https://siddu-13.vercel.app/">Portfolio ↗</a> &nbsp;&nbsp; <a href="https://www.linkedin.com/in/siddu-lingampelli/">LinkedIn ↗</a> &nbsp;&nbsp; <a href="mailto:siddulingampelli460@gmail.com">Email ↗</a>
+I build AI agents, developer tools and software that automates everyday tasks.
 
-## Selected work
+[Portfolio](https://siddu-13.vercel.app/) · [LinkedIn](https://www.linkedin.com/in/siddu-lingampelli/) · [Email](mailto:siddulingampelli460@gmail.com)
+
+<img src="profile/live-stats.svg" alt="Public repositories, contributions in the past year, stars and followers" width="100%">
+<img src="profile/live-activity.svg" alt="My 3D contribution calendar and the primary languages of my public repositories" width="100%">
+
+## Featured projects
 
 <table>
 <tr>
-<td width="10%" align="center"><a href="https://github.com/Siddu-lingampelli/Klyro"><img src="profile/paper-klyro.svg" width="76" alt="Klyro repository"></a></td>
-<td width="28%"><strong><a href="https://github.com/Siddu-lingampelli/Klyro">Klyro ↗</a></strong><br><sub>TypeScript · Node.js</sub></td>
-<td>A terminal coding agent that plans edits, runs tests and retries failed changes. Checkpoints let you undo its work.</td>
+<td width="50%" valign="top">
+<strong><a href="https://github.com/Siddu-lingampelli/Klyro">Klyro ↗</a></strong><br>
+A terminal agent that edits code, runs tests and tries to fix failures.<br>
+<sub>TypeScript · Node.js · MCP</sub>
+</td>
+<td width="50%" valign="top">
+<strong><a href="https://github.com/Siddu-lingampelli/mem">mem ↗</a></strong> · <a href="https://mem-terminal.vercel.app/">Demo</a><br>
+Search past commands across four shells with automatic secret masking.<br>
+<sub>TypeScript · Commander.js</sub>
+</td>
 </tr>
 <tr>
-<td width="10%" align="center"><a href="https://github.com/Siddu-lingampelli/mem"><img src="profile/paper-mem.svg" width="76" alt="mem repository"></a></td>
-<td width="28%"><strong><a href="https://github.com/Siddu-lingampelli/mem">mem ↗</a></strong><br><sub>TypeScript · Node.js</sub></td>
-<td>Search Bash, Zsh, Fish and PowerShell history locally. Results hide secrets and rank repeated commands by use. <a href="https://mem-terminal.vercel.app/">Demo ↗</a></td>
-</tr>
-<tr>
-<td width="10%" align="center"><a href="https://github.com/Siddu-lingampelli/agent-crm"><img src="profile/paper-torq.svg" width="76" alt="TORQ CRM repository"></a></td>
-<td width="28%"><strong><a href="https://github.com/Siddu-lingampelli/agent-crm">TORQ CRM ↗</a></strong><br><sub>Go · React · SQLite</sub></td>
-<td>A self-hosted CRM for people and AI agents. Agents can work with deals over MCP, while people review outgoing email. <a href="https://torq-agentcrm.vercel.app/">Demo ↗</a></td>
-</tr>
-<tr>
-<td width="10%" align="center"><a href="https://github.com/Siddu-lingampelli/sos"><img src="profile/paper-sos.svg" width="76" alt="SilentSOS repository"></a></td>
-<td width="28%"><strong><a href="https://github.com/Siddu-lingampelli/sos">SilentSOS ↗</a></strong><br><sub>Python · FastAPI</sub></td>
-<td>A campus safety prototype that checks for falls and prolonged inactivity over time, then asks a person to verify the alert.</td>
+<td valign="top">
+<strong><a href="https://github.com/Siddu-lingampelli/agent-crm">TORQ CRM ↗</a></strong> · <a href="https://torq-agentcrm.vercel.app/">Demo</a><br>
+A self-hosted CRM that lets AI agents manage contacts and deals through MCP.<br>
+<sub>Go · React · SQLite · OAuth 2.1</sub>
+</td>
+<td valign="top">
+<strong><a href="https://github.com/Siddu-lingampelli/sos">SilentSOS ↗</a></strong><br>
+A campus safety prototype that flags possible falls and prolonged inactivity.<br>
+<sub>Python · FastAPI · OpenCV · YOLO11</sub>
+</td>
 </tr>
 </table>
 
-<details>
-<summary><strong>Try mem in your terminal</strong></summary>
+## Tools I use
 
-Install [mem-terminal](https://www.npmjs.com/package/mem-terminal) with npm. Search a phrase from your own command history, or list the last five commands.
+`Python` `TypeScript` `Go` `React` `Node.js` `FastAPI` `Docker` `MCP` `RAG` `LangChain` `n8n`
 
-```sh
-npm install -g mem-terminal
-mem "docker compose"
-mem recent -n 5
-```
-
-[Read the documentation](https://github.com/Siddu-lingampelli/mem#readme)
-
-</details>
-
-<img src="profile/paper-activity.svg" alt="GitHub activity over the past year. Orange marks the busiest week." width="100%">
-
-<details>
-<summary><strong>Education and highlights</strong></summary>
-
-- B.Tech in Computer Science, Geethanjali College of Engineering and Technology · Class of 2027
-- Top 2% in HackerRank Orchestrate, December 2026
-
-</details>
